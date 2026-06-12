@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Creador de Talleres Evaluativos</title>
+
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:'Courier New', monospace;
+}
+
+
+body{
+
+margin:0;
+
+background:
+linear-gradient(
+135deg,
+#3c763d,
+#795548,
+#263238
+);
+
+min-height:100vh;
+
+color:white;
+
+}
+
+
+/* CABECERA */
+
+header{
+
+text-align:center;
+
+padding:30px;
+
+background:
+linear-gradient(
+90deg,
+#2e7d32,
+#8bc34a
+);
+
+border-bottom:8px solid #4e342e;
+
+box-shadow:0 8px #1b5e20;
+
+}
+
+
+header h1{
+
+margin:0;
+
+font-size:32px;
+
+text-shadow:4px 4px #222;
+
+}
+
+
+header p{
+
+font-size:15px;
+
+}
+
+
+
+/* CONTENEDOR */
+
+
+.contenedor{
+
+max-width:1100px;
+
+margin:30px auto;
+
+background:#5d4037;
+
+padding:25px;
+
+border-radius:8px;
+
+border:
+
+8px solid #3e2723;
+
+box-shadow:
+
+12px 12px #222;
+
+}
+
+
+
+/* BLOQUES */
+
+
+.bloque{
+
+background:#8d6e63;
+
+padding:20px;
+
+margin:15px 0;
+
+border:
+
+5px solid #4e342e;
+
+box-shadow:
+
+5px 5px #222;
+
+}
+
+
+
+
+label{
+
+display:block;
+
+margin-top:15px;
+
+color:#c5e1a5;
+
+font-weight:bold;
+
+}
+
+
+
+
+input,textarea,select{
+
+width:100%;
+
+padding:12px;
+
+margin-top:8px;
+
+background:#d7ccc8;
+
+border:
+
+4px solid #3e2723;
+
+font-size:15px;
+
+}
+
+
+textarea{
+
+height:90px;
+
+resize:none;
+
+}
+
+
+
+/* BOTONES */
+
+button{
+
+padding:15px;
+
+margin:8px;
+
+border:none;
+
+cursor:pointer;
+
+font-weight:bold;
+
+font-size:15px;
+
+color:white;
+
+border-bottom:6px solid #222;
+
+}
+
+
+
+.crear{
+
+background:#43a047;
+
+}
+
+
+.guardar{
+
+background:#1976d2;
+
+}
+
+
+.borrar{
+
+background:#d32f2f;
+
+}
+
+
+.pdf{
+
+background:#ff9800;
+
+}
+
+
+
+
+#resultado{
+
+margin-top:25px;
+
+background:#263238;
+
+padding:20px;
+
+border:
+
+5px solid #90a4ae;
+
+}
+
+
+
+
+.taller{
+
+background:white;
+
+color:#222;
+
+padding:20px;
+
+}
+
+
+
+
+footer{
+
+margin-top:50px;
+
+text-align:center;
+
+padding:25px;
+
+background:#212121;
+
+border-top:8px solid #4caf50;
+
+font-size:13px;
+
+}
+
+
+
+@media(max-width:700px){
+
+header h1{
+
+font-size:22px;
+
+}
+
+button{
+
+width:100%;
+
+}
+
+
+}
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<header>
+
+<h1>⛏️ Creador de Talleres Evaluativos</h1>
+
+<p>Minecraft Educational Style</p>
+
+</header>
+
+
+
+
+<div class="contenedor">
+
+
+<div class="bloque">
+
+
+<label>📚 Nombre del taller</label>
+<input id="nombre">
+
+
+<label>🏫 Asignatura</label>
+<input id="asignatura">
+
+
+<label>🎯 Competencia</label>
+<textarea id="competencia"></textarea>
+
+
+<label>📖 Tema principal</label>
+<input id="tema">
+
+
+<label>🧱 Objetivo del taller</label>
+<textarea id="objetivo"></textarea>
+
+
+<label>⚒ Actividades a desarrollar</label>
+<textarea id="actividades"></textarea>
+
+
+
+<label>💎 Producto entregable</label>
+<textarea id="producto"></textarea>
+
+
+
+<label>⭐ Criterios de evaluación</label>
+<textarea id="criterios"></textarea>
+
+
+
+<label>🏆 Puntaje máximo</label>
+
+<select id="puntaje">
+
+<option>5 puntos</option>
+
+<option>10 puntos</option>
+
+<option>100 puntos</option>
+
+</select>
+
+
+</div>
+
+
+
+
+
+<button class="crear" onclick="crear()">
+🟩 Construir Taller
+</button>
+
+
+<button class="guardar" onclick="guardar()">
+💾 Guardar Mundo
+</button>
+
+
+<button class="guardar" onclick="cargar()">
+📦 Cargar Mundo
+</button>
+
+
+<button class="borrar" onclick="limpiar()">
+🧨 Reiniciar
+</button>
+
+
+
+<button class="pdf" onclick="window.print()">
+📜 Exportar PDF
+</button>
+
+
+
+<div id="resultado"></div>
+
+
+
+</div>
+
+
+
+
+
+
+<footer>
+
+Desarrollado por
+
+<br><br>
+
+
+<strong>
+Lic. Carlos Eduardo Sepúlveda Toro
+</strong>
+
+<br>
+
+Diseñador Gráfico y Desarrollador en Multimedia
+
+<br>
+
+Especialista en Edumática
+
+
+</footer>
+
+
+
+
+
+
+
+
+<script>
+
+
+
+function crear(){
+
+
+resultado.innerHTML=
+
+`
+
+<div class="taller">
+
+
+<h2>⛏️ ${nombre.value}</h2>
+
+
+<p>
+<b>Asignatura:</b>
+${asignatura.value}
+</p>
+
+
+<p>
+<b>Tema:</b>
+${tema.value}
+</p>
+
+
+<h3>🎯 Competencia</h3>
+
+<p>${competencia.value}</p>
+
+
+
+<h3>🧱 Objetivo</h3>
+
+<p>${objetivo.value}</p>
+
+
+
+<h3>⚒ Actividades</h3>
+
+<p>${actividades.value}</p>
+
+
+
+<h3>💎 Producto Entregable</h3>
+
+<p>${producto.value}</p>
+
+
+
+<h3>⭐ Evaluación</h3>
+
+<p>${criterios.value}</p>
+
+
+
+<h3>🏆 Puntaje</h3>
+
+<p>${puntaje.value}</p>
+
+
+
+</div>
+
+
+`;
+
+
+}
+
+
+
+
+
+
+
+function guardar(){
+
+
+let datos={};
+
+
+document.querySelectorAll(
+"input,textarea,select"
+)
+
+.forEach(
+
+e=>{
+
+datos[e.id]=e.value;
+
+}
+
+);
+
+
+
+localStorage.setItem(
+
+"tallerMinecraft",
+
+JSON.stringify(datos)
+
+);
+
+
+
+alert("🌎 Mundo educativo guardado");
+
+
+}
+
+
+
+
+
+
+
+function cargar(){
+
+
+let datos=
+
+JSON.parse(
+
+localStorage.getItem(
+"tallerMinecraft"
+)
+
+);
+
+
+
+if(!datos){
+
+alert("No existe mundo guardado");
+
+return;
+
+}
+
+
+
+for(let x in datos){
+
+document.getElementById(x).value=
+datos[x];
+
+}
+
+
+}
+
+
+
+
+
+function limpiar(){
+
+
+document.querySelectorAll(
+
+"input,textarea"
+
+).forEach(
+
+e=>e.value=""
+
+);
+
+
+resultado.innerHTML="";
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
